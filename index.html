@@ -1568,8 +1568,8 @@ function initLock() {
   document.getElementById('codeInput').addEventListener('keydown', e => { if (e.key==='Enter') checkCode(); });
   document.getElementById('weekBadge').textContent = 'TEFA GYM 2026';
 
-  // Check if already activated on this device
-  checkSavedSession();
+  // Access code disabled — open access for everyone
+  unlockApp('عضو TEFA');
 }
 
 const SHEET_API = 'https://sheetdb.io/api/v1/44tuhtf4ujbqj';
