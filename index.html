@@ -539,6 +539,33 @@
   }
   .ex-video-link:active { background: rgba(245,200,66,0.2); }
 
+  /* ========== VIDEO MODAL ========== */
+  #videoModal {
+    position: fixed; inset: 0; z-index: 20000;
+    background: rgba(0,0,0,0.92);
+    display: none; align-items: center; justify-content: center;
+    backdrop-filter: blur(6px);
+    animation: fadeIn 0.25s ease;
+  }
+  #videoModal.open { display: flex; }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+  .video-modal-box {
+    position: relative; width: min(92vw, 420px);
+    aspect-ratio: 9/16; max-height: 88vh;
+    background: #000; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border-bright);
+    box-shadow: 0 0 40px var(--gold-glow);
+  }
+  .video-modal-box iframe { width: 100%; height: 100%; border: 0; }
+  .video-modal-close {
+    position: absolute; top: -42px; right: 0;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(245,200,66,0.12); border: 1px solid var(--border-bright);
+    color: var(--gold); font-size: 18px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+
   /* ========== WORKOUT FULLSCREEN ========== */
   #workoutScreen {
     position: fixed; inset: 0; z-index: 8000;
@@ -1164,6 +1191,13 @@
 </div>
 
 <!-- ========== MAIN APP ========== -->
+<div id="videoModal" onclick="if(event.target===this) closeVideoModal()">
+  <div class="video-modal-box">
+    <div class="video-modal-close" onclick="closeVideoModal()">✕</div>
+    <div id="videoModalFrame"></div>
+  </div>
+</div>
+
 <div id="app">
   <!-- Top Bar -->
   <div class="topbar">
@@ -1449,37 +1483,37 @@ const PPL_PROGRAM = [
     day: 'اليوم الأول', type: 'PUSH A', label: 'PUSH', emoji: '🔴',
     desc: 'صدر • كتف • ترايسبس',
     exercises: [
-      { id:'p1a', name:'تجاميع بنش عالي دامبلز', sets:3, reps:'10-12', muscle:'صدر علوي', video:'' },
-      { id:'p1b', name:'دفع مستوى على جهاز البنش', sets:3, reps:'10-12', muscle:'صدر وسط', video:'' },
-      { id:'p1c', name:'تفاتيح على الكيبل بسوى البنش', sets:3, reps:'12-15', muscle:'صدر داخلي', video:'' },
-      { id:'p1d', name:'تجاميع على جهاز الكتف', sets:3, reps:'10-12', muscle:'كتف', video:'' },
-      { id:'p1e', name:'رفرفة جانبية دامبل جالس', sets:3, reps:'12-15', muscle:'كتف جانبي', video:'' },
-      { id:'p1f', name:'تراي على الكيبل أوفر بالتمانية', sets:3, reps:'8', muscle:'ترايسبس', video:'' },
-      { id:'p1g', name:'تراي على الكيبل بالمسطرة مقلوب', sets:3, reps:'12', muscle:'ترايسبس', video:'' },
+      { id:'p1a', name:'تجاميع بنش عالي دامبلز', sets:3, reps:'10-12', muscle:'صدر علوي', video:'https://www.youtube.com/shorts/KDULPrmFv28' },
+      { id:'p1b', name:'دفع مستوى على جهاز البنش', sets:3, reps:'10-12', muscle:'صدر وسط', video:'https://www.youtube.com/shorts/Q1S9ybWYMjE' },
+      { id:'p1c', name:'تفاتيح على الكيبل بسوى البنش', sets:3, reps:'12-15', muscle:'صدر داخلي', video:'https://www.youtube.com/shorts/XHXGEdFXBP8' },
+      { id:'p1d', name:'تجاميع على جهاز الكتف', sets:3, reps:'10-12', muscle:'كتف', video:'https://www.youtube.com/shorts/QjAoqZ6EpFg' },
+      { id:'p1e', name:'رفرفة جانبية دامبل جالس', sets:3, reps:'12-15', muscle:'كتف جانبي', video:'https://www.youtube.com/shorts/GQ-Sxx1mIiI' },
+      { id:'p1f', name:'تراي على الكيبل أوفر بالتمانية', sets:3, reps:'8', muscle:'ترايسبس', video:'https://www.youtube.com/shorts/L8jEbgqe0x8' },
+      { id:'p1g', name:'تراي على الكيبل بالمسطرة مقلوب', sets:3, reps:'12', muscle:'ترايسبس', video:'https://www.youtube.com/shorts/VlxZd1DSqSY' },
     ]
   },
   {
     day: 'اليوم التاني', type: 'PULL A', label: 'PULL', emoji: '🔵',
     desc: 'ظهر • كتف خلفي • بايسبس',
     exercises: [
-      { id:'u2a', name:'منشار دامبل', sets:3, reps:'10-12', muscle:'ظهر جانبي', video:'' },
-      { id:'u2b', name:'سحب عالي واسع + استطالة على الكيبل (سوبر ست)', sets:3, reps:'10+12', muscle:'لاتيسيموس', video:'' },
-      { id:'u2c', name:'سحب على جهاز دوريان', sets:3, reps:'10-12', muscle:'ظهر أوسط', video:'' },
-      { id:'u2d', name:'خلفيات على جهاز الفراشة (دروب سيت)', sets:3, reps:'12-15', muscle:'كتف خلفي', video:'' },
-      { id:'u2e', name:'رفرفة جانبية على الكيبل', sets:3, reps:'12-15', muscle:'كتف جانبي', video:'' },
-      { id:'u2f', name:'كيرل كيبول', sets:3, reps:'10-12', muscle:'بايسبس', video:'' },
-      { id:'u2g', name:'باي بالبار الحر', sets:3, reps:'10-12', muscle:'بايسبس', video:'' },
+      { id:'u2a', name:'منشار دامبل', sets:3, reps:'10-12', muscle:'ظهر جانبي', video:'https://www.youtube.com/shorts/Gi-6k6VGcg4' },
+      { id:'u2b', name:'سحب عالي واسع + استطالة على الكيبل (سوبر ست)', sets:3, reps:'10+12', muscle:'لاتيسيموس', video:'https://www.youtube.com/shorts/FV4RzhdXKYw' },
+      { id:'u2c', name:'سحب على جهاز دوريان', sets:3, reps:'10-12', muscle:'ظهر أوسط', video:'https://www.youtube.com/shorts/TWHHr-XzKgY' },
+      { id:'u2d', name:'خلفيات على جهاز الفراشة (دروب سيت)', sets:3, reps:'12-15', muscle:'كتف خلفي', video:'https://www.youtube.com/shorts/KaO8Y4q1EPI' },
+      { id:'u2e', name:'رفرفة جانبية على الكيبل', sets:3, reps:'12-15', muscle:'كتف جانبي', video:'https://www.youtube.com/shorts/lMJUXEvcMkQ' },
+      { id:'u2f', name:'كيرل كيبول', sets:3, reps:'10-12', muscle:'بايسبس', video:'https://www.youtube.com/shorts/W302d61ZAIY' },
+      { id:'u2g', name:'باي بالبار الحر', sets:3, reps:'10-12', muscle:'بايسبس', video:'https://www.youtube.com/shorts/9uRbtdo1JkU' },
     ]
   },
   {
     day: 'اليوم التالت', type: 'LEGS', label: 'LEGS', emoji: '🟢',
     desc: 'أرجل كاملة',
     exercises: [
-      { id:'l3a', name:'دفع على جهاز الرجل', sets:4, reps:'10-12', muscle:'كوادريسبس', video:'' },
-      { id:'l3b', name:'أماميات رجل', sets:3, reps:'12-15', muscle:'كوادريسبس', video:'' },
-      { id:'l3c', name:'خلفيات رجل', sets:3, reps:'12-15', muscle:'هامسترينج', video:'' },
-      { id:'l3d', name:'ثمانة', sets:3, reps:'10-12', muscle:'أرجل كاملة', video:'' },
-      { id:'l3e', name:'قطنية', sets:3, reps:'15-20', muscle:'أسفل الظهر', video:'' },
+      { id:'l3a', name:'دفع على جهاز الرجل', sets:4, reps:'10-12', muscle:'كوادريسبس', video:'https://www.youtube.com/shorts/Xi-eogGc__g' },
+      { id:'l3b', name:'أماميات رجل', sets:3, reps:'12-15', muscle:'كوادريسبس', video:'https://www.youtube.com/shorts/rf8-NM8aal4' },
+      { id:'l3c', name:'خلفيات رجل', sets:3, reps:'12-15', muscle:'هامسترينج', video:'https://www.youtube.com/shorts/FMCq0hT3KRU' },
+      { id:'l3d', name:'ثمانة', sets:3, reps:'10-12', muscle:'أرجل كاملة', video:'https://www.youtube.com/shorts/gCX9ex7vMKM' },
+      { id:'l3e', name:'قطنية', sets:3, reps:'15-20', muscle:'أسفل الظهر', video:'https://www.youtube.com/shorts/VgwvfO_-JiQ' },
     ]
   },
   {
@@ -1490,24 +1524,24 @@ const PPL_PROGRAM = [
     day: 'اليوم الخامس', type: 'PUSH B', label: 'PUSH', emoji: '🔴',
     desc: 'صدر • كتف • ترايسبس',
     exercises: [
-      { id:'p5a', name:'دفع على جهاز البنش العالي إنكلاين (دروب سيت)', sets:3, reps:'10-12', muscle:'صدر علوي', video:'' },
-      { id:'p5b', name:'تفاتيح على الكيبل من أسفل بتش علوي', sets:3, reps:'12-15', muscle:'صدر علوي داخلي', video:'' },
-      { id:'p5c', name:'دفع على الجهاز + فراشة (سوبر ست)', sets:3, reps:'10+12', muscle:'صدر كامل', video:'' },
-      { id:'p5d', name:'أمامي بار واقف + رفرفة أمامي دامبلز', sets:3, reps:'10+12', muscle:'كتف أمامي', video:'' },
-      { id:'p5e', name:'تراي رفص على الكيبل زوجي V', sets:3, reps:'12', muscle:'ترايسبس', video:'' },
-      { id:'p5f', name:'تراي على الكيبل بالتمانية', sets:3, reps:'8', muscle:'ترايسبس', video:'' },
+      { id:'p5a', name:'دفع على جهاز البنش العالي إنكلاين (دروب سيت)', sets:3, reps:'10-12', muscle:'صدر علوي', video:'https://www.youtube.com/shorts/uV0oHFpg7_E' },
+      { id:'p5b', name:'تفاتيح على الكيبل من أسفل بتش علوي', sets:3, reps:'12-15', muscle:'صدر علوي داخلي', video:'https://www.youtube.com/shorts/qoxAayPs0R4' },
+      { id:'p5c', name:'دفع على الجهاز + فراشة (سوبر ست)', sets:3, reps:'10+12', muscle:'صدر كامل', video:'https://www.youtube.com/shorts/Q1S9ybWYMjE' },
+      { id:'p5d', name:'أمامي بار واقف + رفرفة أمامي دامبلز', sets:3, reps:'10+12', muscle:'كتف أمامي', video:'https://www.youtube.com/shorts/UYJD8rvDAas' },
+      { id:'p5e', name:'تراي رفص على الكيبل زوجي V', sets:3, reps:'12', muscle:'ترايسبس', video:'https://www.youtube.com/shorts/PZa5TY08eNA' },
+      { id:'p5f', name:'تراي على الكيبل بالتمانية', sets:3, reps:'8', muscle:'ترايسبس', video:'https://www.youtube.com/shorts/pjGa0qfHaSQ' },
     ]
   },
   {
     day: 'اليوم السادس', type: 'PULL B', label: 'PULL', emoji: '🔵',
     desc: 'ظهر • كتف خلفي • بايسبس',
     exercises: [
-      { id:'u6a', name:'سحب على جهاز دوريان مقلوب', sets:3, reps:'10-12', muscle:'ظهر أوسط', video:'' },
-      { id:'u6b', name:'سحب على جهاز الزرافة + عقلة', sets:3, reps:'10+max', muscle:'لاتيسيموس', video:'' },
-      { id:'u6c', name:'سحب أرضي ضيق', sets:3, reps:'12', muscle:'ظهر أوسط', video:'' },
-      { id:'u6d', name:'خلفيات بالحبل على جهاز الكيبل', sets:3, reps:'12-15', muscle:'كتف خلفي', video:'' },
-      { id:'u6e', name:'خلفيات دامبل جالس', sets:3, reps:'12-15', muscle:'كتف خلفي', video:'' },
-      { id:'u6f', name:'باي ارتكاز على دكة الحصان + شاكوش دامبل (سوبر ست)', sets:3, reps:'10+12', muscle:'بايسبس', video:'' },
+      { id:'u6a', name:'سحب على جهاز دوريان مقلوب', sets:3, reps:'10-12', muscle:'ظهر أوسط', video:'https://www.youtube.com/shorts/TWHHr-XzKgY' },
+      { id:'u6b', name:'سحب على جهاز الزرافة + عقلة', sets:3, reps:'10+max', muscle:'لاتيسيموس', video:'https://www.youtube.com/shorts/8G2PDNe3NkQ' },
+      { id:'u6c', name:'سحب أرضي ضيق', sets:3, reps:'12', muscle:'ظهر أوسط', video:'https://www.youtube.com/shorts/Ya9gkYKZ_BM' },
+      { id:'u6d', name:'خلفيات بالحبل على جهاز الكيبل', sets:3, reps:'12-15', muscle:'كتف خلفي', video:'https://www.youtube.com/shorts/2LsqKnVW3Lo' },
+      { id:'u6e', name:'خلفيات دامبل جالس', sets:3, reps:'12-15', muscle:'كتف خلفي', video:'https://www.youtube.com/shorts/5BHRQ6pssIc' },
+      { id:'u6f', name:'باي ارتكاز على دكة الحصان + شاكوش دامبل (سوبر ست)', sets:3, reps:'10+12', muscle:'بايسبس', video:'https://www.youtube.com/shorts/1WjJnxExSw0' },
     ]
   },
   {
@@ -1919,7 +1953,7 @@ function renderExercisesList(exercises, dayIdx) {
         <div class="ex-name">${ex.name}</div>
       </div>
       <div class="ex-details">${ex.sets} سيتات × ${ex.reps} ريب | ${ex.muscle}</div>
-      ${ex.video ? `<a href="${ex.video}" target="_blank" class="ex-video-link">▶ شوف التمرين</a>` : ''}
+      ${ex.video ? `<a href="javascript:void(0)" onclick="openVideoModal('${ex.video}')" class="ex-video-link">▶ شوف التمرين</a>` : ''}
     </div>
   `).join('');
 
@@ -1989,7 +2023,7 @@ function renderWorkoutScreen(day) {
             <div class="ws-ex-target">${ex.reps} ريب | ${ex.muscle}</div>
           </div>
         </div>
-        ${ex.video ? `<a href="${ex.video}" target="_blank" class="ws-video-btn">▶ فيدي</a>` : ''}
+        ${ex.video ? `<a href="javascript:void(0)" onclick="openVideoModal('${ex.video}')" class="ws-video-btn">▶ فيدي</a>` : ''}
       </div>
       <table class="sets-table">
         <thead>
@@ -2490,6 +2524,25 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ============================================================
+// ========== VIDEO MODAL ==========
+// ============================================================
+function getYoutubeId(url) {
+  const m = url.match(/(?:shorts\/|v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function openVideoModal(url) {
+  const id = getYoutubeId(url);
+  if (!id) { window.open(url, '_blank'); return; }
+  const frame = document.getElementById('videoModalFrame');
+  frame.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  document.getElementById('videoModal').classList.add('open');
+}
+function closeVideoModal() {
+  document.getElementById('videoModal').classList.remove('open');
+  document.getElementById('videoModalFrame').innerHTML = '';
 }
 
 // ============================================================
