@@ -1613,8 +1613,10 @@ function initLock() {
   document.getElementById('codeInput').addEventListener('keydown', e => { if (e.key==='Enter') checkCode(); });
   document.getElementById('weekBadge').textContent = 'TEFA GYM 2026';
 
-  // Access code disabled — open access for everyone
-  unlockApp('عضو TEFA');
+  // Shared site password — stays locked until the correct code is entered once per device
+  if (localStorage.getItem('tefa_unlocked') === 'true') {
+    unlockApp('عضو TEFA');
+  }
 }
 
 const SHEET_API = 'https://sheetdb.io/api/v1/44tuhtf4ujbqj';
@@ -1686,6 +1688,13 @@ async function updateLastSeen(code) {
 
 function checkCode() {
   const raw = document.getElementById('codeInput').value.trim().toUpperCase();
+
+  // Shared site password
+  if (raw === 'TEFA2026') {
+    localStorage.setItem('tefa_unlocked', 'true');
+    unlockApp('عضو TEFA');
+    return;
+  }
 
   // Admin shortcut
   if (raw === ADMIN_PASS) { openAdminPanel(); return; }
